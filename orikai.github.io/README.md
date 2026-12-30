@@ -1,51 +1,69 @@
 # Orikai Studio — Landing Page
 
-Estático, sem framework. Para publicar no GitHub Pages como user site, este
-diretório (ou seus conteúdo) vai para a raiz de `orikaistudio.github.io`.
+Estático (HTML + CSS + JS vanilla, sem framework), publicado no GitHub Pages.
+
+**Site no ar:** https://tangarik.github.io/orikai-studio/
+**Repositório:** https://github.com/TangariK/orikai-studio
 
 ## Estrutura
 
 ```
-index.html                       →  /
-jogos/abolivion/index.html       →  /jogos/abolivion/
-jogos/hurricane-forest/index.html→  /jogos/hurricane-forest/
-jogos/the-new-era-of-war/index.html → /jogos/the-new-era-of-war/
-assets/css/main.css
-assets/js/main.js
-assets/fonts/Jacquard12.ttf, PixelifySans.ttf   (SIL OFL)
-assets/img/hf-preview-lumberjack.png
-robots.txt, sitemap.xml
+.github/workflows/pages-deploy.yml    → deploy automático via GitHub Actions
+orikai.github.io/                     ← pasta publicada (project site)
+├── index.html                       →  /
+├── jogos/abolivion/index.html       →  /jogos/abolivion/
+├── jogos/hurricane-forest/index.html→  /jogos/hurricane-forest/
+├── jogos/the-new-era-of-war/index.html → /jogos/the-new-era-of-war/
+├── assets/css/main.css
+├── assets/js/main.js
+├── assets/fonts/Jacquard12.ttf, PixelifySans.ttf   (SIL OFL, do projeto Hurricane Forest)
+├── assets/img/hf-preview-lumberjack.png
+├── robots.txt, sitemap.xml
+└── README.md
 ```
 
-## Como publicar no GitHub Pages
+## Como funciona o deploy
 
-1. Crie o repositório `orikaistudio.github.io` (ou `TangariK.github.io` —
-   user site) na sua conta GitHub.
-2. Envie **o conteúdo desta pasta** para a raiz do repositório:
-   ```bash
-   cd orikai.github.io
-   git init
-   git add .
-   git commit -m "Orikai Studio — landing page v1"
-   git remote add origin https://github.com/SIRDRONID(orikaistudio)/orikaistudio.github.io.git
-   git push -u origin main
-   ```
-3. No repositório: **Settings → Pages → Source: Deploy from a branch →
-   main / (root) → Publish.**
-4. O site aparece em `https://orikaistudio.github.io` em ~2–5 minutos.
+O repositório é configurado para GitHub Pages com `build_type: workflow`.
+Toda push na branch `main` que toques em `orikai.github.io/**` dispara o
+workflow `.github/workflows/pages-deploy.yml`, que faz o deploy da pasta
+`orikai.github.io/` para `https://tangarik.github.io/orikai-studio/`
+em ~1–2 minutos.
 
-> ⚠️ Os links usam caminho **absoluto** (`/assets/...`, `/jogos/...`),
-> que só funciona se o site for o **user site** na raiz do domínio.
-> Se hospedar como project site (ex.: `orikaistudio.github.io/nome-do-repo`),
-> troque para caminho relativo (`../assets/...`).
+Para atualizar o site:
+
+```bash
+cd orikai-studio
+git add .
+git commit -m "Orikai Studio — atualização"
+git push
+# acompanhe: https://github.com/TangariK/orikai-studio/actions
+```
+
+> Os links internos são **relativos** (`../assets/...`), o que faz o site
+> funcionar com o prefixo do project site (`/orikai-studio`). Se um dia
+> migrar para um user site (raiz de `TangariK.github.io`), troque para
+> caminhos absolutos (`/assets/...`).
+
+## SEO / AEO
+
+- `robots.txt` + `sitemap.xml` com as 4 URLs públicas
+- Meta title/description/canonical por página
+- Open Graph + Twitter Cards
+- JSON-LD: `Organization` (home) e `VideoGame` (cada jogo)
+- FAQ com `<details>` na home (bom para rich results)
 
 ## Personalizar
 
-- **Logo**: o ícone "O" em gradiente é um span inline. Troque por
-  `<img src="/assets/img/logo.png" alt="Orikai Studio">` quando tiver a arte.
+- **Logo**: o ícone "O" em gradiente é um span inline no `.brand`. Troque
+  por `<img src="../assets/img/logo.png" alt="Orikai Studio">` quando tiver a arte.
 - **Imagens de capa por jogo**: crie `assets/img/abolivion-cover.png`,
   `hurricane-forest-cover.png`, `the-new-era-of-war-cover.png` e insira nos
-  `game-card` e no `hero-visual` das páginas.
+  `game-card` da home e nos `hero-visual` das páginas de jogo.
 - **Links dos jogos em desenvolvimento**: hoje apontam para o perfil
-  GameJolt (`@SirDronid`). Quando as páginas existirem, troque a URL nos
-  três pontos: card na home, botão na página do jogo, e item "Próximos jogos".
+  GameJolt (`@SirDronid`). Quando as páginas dos jogos existirem, troque a
+  URL em três pontos: card na home, botão na página do jogo, e seção
+  "Próximos jogos" das outras páginas.
+- **URLs canônicas/OG/sitemap**: estão hardcoded com
+  `https://tangarik.github.io/orikai-studio/...` — atualize se mudar de
+  domínio/repositório.
