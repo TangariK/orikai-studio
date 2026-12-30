@@ -606,3 +606,137 @@ section { padding: 72px 0; }
   .hero { padding: 64px 0 48px; }
   section { padding: 52px 0; }
 }
+
+/* ============================================================
+   ANIMAÇÕES / EFEITOS (scroll, parallax, micro-interações)
+   ============================================================ */
+
+/* — Reveal ao rolar (elementos aparecem suavemente) — */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+  will-change: opacity, transform;
+}
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* variações */
+[data-reveal="left"]  { transform: translateX(-32px); }
+[data-reveal="right"] { transform: translateX(32px); }
+[data-reveal="zoom"]  { transform: scale(0.94); }
+[data-reveal="left"].revealed,
+[data-reveal="right"].revealed,
+[data-reveal="zoom"].revealed { transform: none; }
+
+/* — Partículas flutuantes no hero (folhas / poeira dourada) — */
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero-particles span {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-up var(--dur, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.hero-particles span.gold { background: radial-gradient(circle, var(--gold-2), transparent 70%); }
+.hero-particles span.leaf { background: radial-gradient(circle, var(--leaf-2), transparent 70%); }
+@keyframes float-up {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: var(--op, 0.5); }
+  90%  { opacity: var(--op, 0.5); }
+  100% { transform: translateY(-110vh) translateX(var(--drift, 20px)); opacity: 0; }
+}
+
+/* — Glow pulsante na marca e nos botões dourados — */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 18px var(--glow-gold); }
+  50%      { box-shadow: 0 0 30px var(--glow-gold), 0 0 52px rgba(232, 179, 75, 0.15); }
+}
+.brand-mark { animation: pulse-glow 3.4s ease-in-out infinite; }
+.btn-gold { animation: pulse-glow 3.4s ease-in-out infinite; }
+
+/* — Título do hero com brilho de varredura periódico — */
+@keyframes shine {
+  0%, 60%, 100% { filter: none; }
+  80%           { filter: brightness(1.35) drop-shadow(0 0 18px rgba(232, 179, 75, 0.55)); }
+}
+.hero h1 { animation: shine 6s ease-in-out infinite; }
+
+/* — Status "jogável" com ponto pulsante — */
+@keyframes dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.35); }
+}
+.dot { animation: dot-pulse 1.8s ease-in-out infinite; }
+.dot.soon { animation: dot-pulse 2.6s ease-in-out infinite; }
+.dot.dev  { animation: dot-pulse 2.2s ease-in-out infinite; }
+
+/* — Hover de cards: elevação + brilho no topo — */
+.game-card, .mini-card, .pillar { position: relative; overflow: hidden; }
+.game-card::before,
+.mini-card::before,
+.pillar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(500px 200px at 50% 0%, var(--glow-gold), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.game-card:hover::before,
+.mini-card:hover::before,
+.pillar:hover::before { opacity: 1; }
+.game-card:hover, .pillar:hover { transform: translateY(-4px) scale(1.01); }
+
+/* — Parallax suave do fundo do hero via CSS var (JS atualiza) — */
+.hero .hero-bg-glow {
+  position: absolute;
+  inset: -10% -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(700px 420px at 50% 0%, rgba(232, 179, 75, 0.16), transparent 70%),
+    radial-gradient(600px 500px at 20% 30%, rgba(53, 194, 110, 0.12), transparent 70%);
+  transform: translateY(var(--parallax-y, 0px));
+  transition: transform 0.1s linear;
+}
+
+/* — Barra de progresso de leitura no topo — */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--leaf), var(--gold), var(--lagoon));
+  z-index: 100;
+  box-shadow: 0 0 12px var(--glow-gold);
+  transition: width 0.08s linear;
+}
+
+/* — Navegação: sombra ao rolar — */
+.site-nav { transition: box-shadow 0.3s, background 0.3s; }
+.site-nav.scrolled {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  background: rgba(6, 11, 10, 0.9);
+}
+
+/* — Acessibilidade: desliga animações sensíveis — */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+  .hero-particles { display: none; }
+}
