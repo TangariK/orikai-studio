@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://tangarik.github.io/orikai-studio/sitemap.xml
