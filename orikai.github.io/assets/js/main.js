@@ -63,24 +63,13 @@
       revealEls.forEach((el) => io.observe(el));
     }
 
-    /* ---- 3. Barra de progresso de leitura ---- */
-    let bar = document.querySelector(".scroll-progress");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.className = "scroll-progress";
-      bar.setAttribute("aria-hidden", "true");
-      document.body.appendChild(bar);
-    }
-
-    /* ---- 4. Parallax do glow do hero + sombra da nav ---- */
+    /* ---- 3. Parallax do glow do hero + sombra da nav ---- */
     const nav = document.querySelector(".site-nav");
     let ticking = false;
     const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const y = window.scrollY;
-          const docH = document.documentElement.scrollHeight - window.innerHeight;
-          bar.style.width = (docH > 0 ? (y / docH) * 100 : 0) + "%";
           if (nav) nav.classList.toggle("scrolled", y > 24);
           const glow = document.querySelector(".hero-bg-glow");
           if (glow) glow.style.setProperty("--parallax-y", (y * 0.28).toFixed(0) + "px");

@@ -60,43 +60,7 @@ body.cursor-active .cursor-dot { opacity: 1; }
   .cursor-dot { display: none; }
 }
 
-/* ---------------- 2. Tilt 3D nos cards ---------------- */
-
-.game-card[data-tilt],
-.mini-card[data-tilt] {
-  transform-style: preserve-3d;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-/* Brilho interno que segue o mouse: o JS atualiza --mx/--my */
-.game-card[data-tilt]::after,
-.mini-card[data-tilt]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(232, 179, 75, 0.18),
-    rgba(53, 194, 110, 0.05) 45%,
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-.game-card[data-tilt]:hover::after,
-.mini-card[data-tilt]:hover::after { opacity: 1; }
-
-/* O "empurrão" do tilt é aplicado via --tilt-x/--tilt-y pelo JS;
-   manter o translateY(-4px) do hover original embaixo dele. */
-.game-card[data-tilt] {
-  transform:
-    perspective(800px)
-    rotateX(var(--tilt-x, 0deg))
-    rotateY(var(--tilt-y, 0deg))
-    translateY(var(--lift, 0px));
-}
-.game-card[data-tilt]:hover { --lift: -4px; }
+/* ---------------- 2. Tilt 3D nos cards (removido, parecia "cara de IA") ---------------- */
 
 /* ---------------- 3. Parallax por profundidade ---------------- */
 

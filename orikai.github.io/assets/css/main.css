@@ -75,8 +75,7 @@ a:hover { color: var(--gold); }
   position: sticky;
   top: 0;
   z-index: 50;
-  backdrop-filter: blur(12px);
-  background: rgba(6, 11, 10, 0.72);
+  background: var(--ink-2);
   border-bottom: 1px solid var(--line);
 }
 .site-nav .container {
@@ -159,10 +158,7 @@ a:hover { color: var(--gold); }
   line-height: 1.04;
   margin: 0 0 20px;
   font-weight: 700;
-  background: linear-gradient(180deg, #ffffff 20%, var(--gold-2) 70%, var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
 }
 .hero .lede {
   max-width: 640px;
@@ -446,10 +442,7 @@ section { padding: 72px 0; }
   font-size: clamp(2.4rem, 5.6vw, 4rem);
   margin: 0 0 14px;
   font-weight: 700;
-  background: linear-gradient(180deg, #fff 30%, var(--gold-2) 75%, var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text);
 }
 .game-hero .genre-line {
   display: flex;
@@ -699,17 +692,7 @@ section { padding: 72px 0; }
   transition: transform 0.1s linear;
 }
 
-/* — Barra de progresso de leitura no topo — */
-.scroll-progress {
-  position: fixed;
-  top: 0; left: 0;
-  height: 3px;
-  width: 0%;
-  background: linear-gradient(90deg, var(--leaf), var(--gold), var(--lagoon));
-  z-index: 100;
-  box-shadow: 0 0 12px var(--glow-gold);
-  transition: width 0.08s linear;
-}
+/* — Barra de progresso de leitura no topo (removida por parecer "cara de IA") — */
 
 /* — Navegação: sombra ao rolar — */
 .site-nav { transition: box-shadow 0.3s, background 0.3s; }

@@ -20,7 +20,7 @@
     if (reduce) return; // Pula todos os efeitos que envolvem movimento.
 
     cursorGlow();
-    tiltCards();
+    // tiltCards(); // removido por parecer "cara de IA"
     parallax();
     sectionBackground();
     // smoothInertialScroll(); // descomente para ativar
