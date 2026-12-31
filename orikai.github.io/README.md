@@ -17,7 +17,9 @@ orikai.github.io/                     ← pasta publicada (project site)
 ├── assets/css/main.css
 ├── assets/js/main.js
 ├── assets/fonts/Jacquard12.ttf, PixelifySans.ttf   (SIL OFL, do projeto Hurricane Forest)
-├── assets/img/hf-preview-lumberjack.png
+├── assets/img/
+│   ├── hf-scene-forest.png    # cena da cutscene (floresta)
+│   ├── hf-scene-storm.png     # cena da cutscene (tempestade)
 ├── robots.txt, sitemap.xml
 └── README.md
 ```

@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hurricane Forest — sobrevivência em tempestade | Orikai Studio</title>
-  <meta name="description" content="Sobreviva à tempestade em Hurricane Forest, nosso jogo de sobrevivência top-down. Em desenvolvimento a página na GameJolt abre quando estiver pronta.">
+  <title>Hurricane Forest — sobrevivência top-down com um lenhador e um mapa enorme | Orikai Studio</title>
+  <meta name="description" content="Hurricane Forest: um lenhador, uma cabana e um mapa com floresta, deserto, praia e montanha. Sobrevivência top-down em desenvolvimento.">
   <link rel="canonical" href="https://tangarik.github.io/orikai-studio/jogos/hurricane-forest/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Orikai Studio">
-  <meta property="og:title" content="Hurricane Forest — sobrevivência em tempestade">
-  <meta property="og:description" content="Sobreviva à tempestade em Hurricane Forest, nosso jogo de sobrevivência top-down. Em desenvolvimento.">
+  <meta property="og:title" content="Hurricane Forest — sobrevivência top-down">
+  <meta property="og:description" content="Um lenhador, uma cabana e um mapa com floresta, deserto, praia e montanha. Em desenvolvimento.">
   <meta property="og:url" content="https://tangarik.github.io/orikai-studio/jogos/hurricane-forest/">
+  <meta property="og:image" content="https://tangarik.github.io/orikai-studio/assets/img/hf-scene-forest.png">
+  <meta property="og:image:width" content="576">
+  <meta property="og:image:height" content="324">
   <meta property="og:locale" content="pt_BR">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Hurricane Forest — sobrevivência em tempestade">
-  <meta name="twitter:description" content="Nosso jogo de sobrevivência top-down. Em desenvolvimento, de graça quando sair.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hurricane Forest — sobrevivência top-down">
+  <meta name="twitter:description" content="Um lenhador, uma cabana e um mapa com floresta, deserto, praia e montanha. Em desenvolvimento.">
+  <meta name="twitter:image" content="https://tangarik.github.io/orikai-studio/assets/img/hf-scene-forest.png">
 
   <!-- Fontes: Space Grotesk (títulos) + Inter (corpo) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,9 +34,9 @@
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": "Hurricane Forest",
-    "description": "Jogo de sobrevivência top-down: sobreviva à tempestade e gerencie seu acampamento. Em desenvolvimento.",
+    "description": "Sobrevivência top-down: um lenhador, uma cabana e um mapa com floresta, deserto, praia e montanha. Em desenvolvimento.",
     "url": "https://tangarik.github.io/orikai-studio/jogos/hurricane-forest/",
-    "genre": ["Sobrevivência", "Top-Down"],
+    "genre": ["Sobrevivência", "Top-Down", "Simulação"],
     "publisher": {
       "@type": "Organization",
       "name": "Orikai Studio",
@@ -48,7 +52,7 @@
   <div class="container">
     <a class="brand" href="../../">
       <img class="brand-icon" src="../../assets/img/orikai-icon.png" alt="Ícone do Orikai Studio" width="44" height="44">
-      <span>Orikai Studio<small>indie games · brasil</small></span>
+      <span>Orikai Studio<small>jogos indie · brasil</small></span>
     </a>
     <div class="nav-links">
       <a href="../../#jogos">Jogos</a>
@@ -60,7 +64,7 @@
 </nav>
 
 <header class="game-hero">
-  <div class="hero-visual" style="background-image:url('../../assets/img/hf-preview-lumberjack.png');" aria-hidden="true"></div>
+  <div class="hero-visual" style="background-image:url('../../assets/img/hf-scene-forest.png');" aria-hidden="true"></div>
   <div class="container">
     <p class="crumb" aria-label="Breadcrumb">
       <a href="../../">Home</a><span class="sep">/</span>
@@ -71,13 +75,13 @@
     <div class="genre-line">
       <span class="tag">Sobrevivência</span>
       <span class="tag">Top-down</span>
+      <span class="tag">Pixel art</span>
       <span class="tag">Em desenvolvimento</span>
-      <span class="tag">Gratuito quando sair</span>
     </div>
     <p data-reveal class="desc">
-      Uma tempestade de verdade, não de tela. Cada onda muda o que dá pra
-      fazer com o acampamento e a floresta não perdoa quem não se mexe
-      primeiro.
+      Um lenhador, uma cabana em ruínas para reconstruir, e um mapa gigante
+      para explorar. Corte árvores, colete, construa. De dia é tranquilo.
+      De noite, o lobo aparece.
     </p>
     <div data-reveal class="game-actions">
       <a class="btn btn-gold" href="https://gamejolt.com/@Orikai" target="_blank" rel="noopener">Acompanhar na GameJolt ↗</a>
@@ -85,8 +89,8 @@
     </div>
     <div data-reveal class="game-info-grid">
       <div class="info-tile"><div class="label">Plataforma</div><div class="value">Windows (PC)</div></div>
-      <div class="info-tile"><div class="label">Preço</div><div class="value">Gratuito</div></div>
-      <div class="info-tile"><div class="label">Gênero</div><div class="value">Sobrevivência / simulação</div></div>
+      <div class="info-tile"><div class="label">Gênero</div><div class="value">Sobrevivência / exploração</div></div>
+      <div class="info-tile"><div class="label">Estilo</div><div class="value">Pixel art, top-down</div></div>
       <div class="info-tile"><div class="label">Status</div><div class="value">Em desenvolvimento</div></div>
     </div>
   </div>
@@ -97,23 +101,33 @@
     <div class="container">
       <div class="section-head" data-reveal>
         <h2>O jogo é assim, <span class="accent">até aqui</span></h2>
-        <p>Uma tempestade avança pela mata em ondas. Você mantém o acampamento em pé entre uma onda e a outra, e decide, a cada uma, o que vale a pena proteger.</p>
+        <p>O mapa tem floresta, deserto, campo, praia e mar — e uma montanha com cavernas. Você chega com um machado e uma cabana em ruínas para reconstruir, em três etapas.</p>
       </div>
 
       <div class="feature-list" data-reveal>
         <div class="feature">
-          <h3>Gerenciar o acampamento</h3>
-          <p>Estrutura, comida, abrigo: o que sobra de uma onda é o que define a próxima.</p>
+          <h3>Cortar, coletar, construir</h3>
+          <p>O machado derruba árvore e a árvore vira tora. Tora vira tocha, tocha ilumina a noite. Cogumelo, fruta, pedra e fibra saem do chão — o chão é a sua despensa.</p>
         </div>
         <div class="feature">
-          <h3>Ler a tempestade</h3>
-          <p>Cada onda é diferente. Há espaço pra ler o vento, preparar rota de fuga e ainda salvar o que der tempo.</p>
+          <h3>De dia é tranquilo. De noite, não.</h3>
+          <p>O dia dura 12 minutos reais e clareia o mapa inteiro. Quando anoitece, o lobo cinzento acorda. No deserto tem chacal, hiena e escorpião; no campo, leão e touro; na montanha, yeti. O urso é raro.</p>
         </div>
         <div class="feature">
-          <h3>Um mundo que se rearranja</h3>
-          <p>O cenário reage ao que você constrói: quando a tempestade passa, o que sobra em pé é o seu problema do próximo amanhecer.</p>
+          <h3>Um mapa do tamanho de um mundo</h3>
+          <p>Floresta Sombria, Deserto, Campo, Praia e Mar — e depois montanha e lago. Tem caverna com esqueleto, goblin que rouba item, e um minimapa que só revela o que você já pisou.</p>
         </div>
       </div>
+
+      <div class="section-head" data-reveal style="margin-top:56px;">
+        <h2>Como <span class="accent">começa</span></h2>
+        <p>O jogo abre com uma cutscene: um ônibus, uma tempestade, um tornado — e você acorda na floresta. É a única tempestade do jogo. Depois disso, o resto é o mapa.</p>
+      </div>
+
+      <figure class="shot-frame" data-reveal>
+        <img src="../../assets/img/hf-scene-storm.png" alt="Cutscene de abertura de Hurricane Forest: um ônibus escolar no campo sob uma tempestade, com um tornado ao lado" width="576" height="244" loading="lazy">
+        <figcaption>A cutscene de abertura: o ônibus, a tempestade, o tornado. Depois disso, você acorda na floresta e o jogo começa de verdade.</figcaption>
+      </figure>
 
       <div class="coming-soon-note" data-reveal style="margin-top:48px;">
         <strong>Hurricane Forest ainda está em produção.</strong>
@@ -127,7 +141,7 @@
         <div class="mini-grid">
           <a class="mini-card" href="../../jogos/abolivion/">
             <h4>Abolivion</h4>
-            <p>Sobrevivência de mundo aberto. Disponível agora.</p>
+            <p>Roguelite top-down com amuletos e chefões. Disponível agora.</p>
             <span>Sobre o jogo ↗</span>
           </a>
           <a class="mini-card" href="../../jogos/the-new-era-of-war/">
