@@ -1,24 +1,11 @@
 /* ============================================================
    Orikai Studio — Design System
    Paleta: verde-amazônico + dourado + azul-noturno
-   Tipografia: Jacquard (display) / Pixelify Sans (acento)
+   Tipografia: Space Grotesk (display) / Inter (corpo)
+   — Google Fonts, OFL, woff2 leve. Trocou Jacquard12 (ilegível em corpo).
    ============================================================ */
 
-@font-face {
-  font-family: "Jacquard";
-  src: url("../../assets/fonts/Jacquard12.ttf") format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Pixelify Sans";
-  src: url("../../assets/fonts/PixelifySans.ttf") format("truetype");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* Google Fonts: Space Grotesk (títulos, 500-800) + Inter (corpo, 400-700) */
 
 :root {
   /* Paleta do estúdio */
@@ -52,7 +39,7 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--text);
-  font-family: "Jacquard", "Segoe UI", system-ui, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.02rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -162,7 +149,7 @@ a:hover { color: var(--gold); }
   border: 1px solid var(--line);
   background: var(--ink-2);
   color: var(--gold-2);
-  font-family: "Pixelify Sans", monospace;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   margin-bottom: 24px;
@@ -255,7 +242,7 @@ section { padding: 72px 0; }
 }
 .game-card .tag {
   display: inline-block;
-  font-family: "Pixelify Sans", monospace;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -322,7 +309,7 @@ section { padding: 72px 0; }
   position: absolute;
   top: 14px;
   right: 20px;
-  font-family: "Pixelify Sans", monospace;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 2.2rem;
   color: rgba(232, 179, 75, 0.16);
   font-weight: 700;
@@ -471,7 +458,7 @@ section { padding: 72px 0; }
   margin: 0 0 20px;
 }
 .genre-line .tag {
-  font-family: "Pixelify Sans", monospace;
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -739,4 +726,19 @@ section { padding: 72px 0; }
   }
   [data-reveal] { opacity: 1; transform: none; }
   .hero-particles { display: none; }
+}
+
+/* Linha técnica discreta no rodapé (decisão de transparência, não argumento de venda) */
+.copyright .tech-line {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: rgba(157, 179, 168, 0.55);
+}
+.copyright { flex-direction: column; }
+@media (min-width: 700px) {
+  .copyright { flex-direction: row; }
+  .copyright .tech-line { display: inline; width: auto; margin-top: 0; }
 }

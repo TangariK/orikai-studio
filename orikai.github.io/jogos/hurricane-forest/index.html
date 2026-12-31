@@ -3,30 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hurricane Forest — Sobrevivência Top-Down Indie | Orikai Studio</title>
-  <meta name="description" content="Hurricane Forest é um jogo de sobrevivência top-down em Godot: gerencie um acampamento e sobreviva à tempestade que varre a floresta. Gratuito, em desenvolvimento.">
+  <title>Hurricane Forest — sobrevivência em tempestade | Orikai Studio</title>
+  <meta name="description" content="Sobreviva à tempestade em Hurricane Forest, nosso jogo de sobrevivência top-down. Em desenvolvimento a página na GameJolt abre quando estiver pronta.">
   <link rel="canonical" href="https://tangarik.github.io/orikai-studio/jogos/hurricane-forest/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Orikai Studio">
-  <meta property="og:title" content="Hurricane Forest — Sobrevivência Top-Down Indie">
-  <meta property="og:description" content="Gerencie um acampamento e sobreviva à tempestade. Jogo em Godot, em desenvolvimento.">
+  <meta property="og:title" content="Hurricane Forest — sobrevivência em tempestade">
+  <meta property="og:description" content="Sobreviva à tempestade em Hurricane Forest, nosso jogo de sobrevivência top-down. Em desenvolvimento.">
   <meta property="og:url" content="https://tangarik.github.io/orikai-studio/jogos/hurricane-forest/">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Hurricane Forest — Sobrevivência Top-Down">
-  <meta name="twitter:description" content="Jogo de sobrevivência em Godot, em desenvolvimento pelo Orikai Studio.">
+  <meta name="twitter:title" content="Hurricane Forest — sobrevivência em tempestade">
+  <meta name="twitter:description" content="Nosso jogo de sobrevivência top-down. Em desenvolvimento, de graça quando sair.">
+
+  <!-- Fontes: Space Grotesk (títulos) + Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../assets/css/effects.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": "Hurricane Forest",
-    "description": "Jogo de sobrevivência top-down em Godot: sobreviva à tempestade e gerencie seu acampamento. Em desenvolvimento.",
+    "description": "Jogo de sobrevivência top-down: sobreviva à tempestade e gerencie seu acampamento. Em desenvolvimento.",
     "url": "https://tangarik.github.io/orikai-studio/jogos/hurricane-forest/",
-    "genre": ["Sobrevivência", "Top-Down", "Simulação"],
+    "genre": ["Sobrevivência", "Top-Down"],
     "publisher": {
       "@type": "Organization",
       "name": "Orikai Studio",
@@ -64,24 +70,23 @@
     <h1 data-reveal="zoom">Hurricane Forest</h1>
     <div class="genre-line">
       <span class="tag">Sobrevivência</span>
-      <span class="tag">Top-Down</span>
-      <span class="tag">Godot</span>
+      <span class="tag">Top-down</span>
       <span class="tag">Em desenvolvimento</span>
+      <span class="tag">Gratuito quando sair</span>
     </div>
     <p data-reveal class="desc">
-      Uma tempestade de proporções épicas varre a floresta.
-      Hurricane Forest é um jogo de sobrevivência top-down em Godot,
-      onde você gerencia um acampamento, protege a sua tribo
-      e busca sobreviver a cada onda da tempestade.
+      Uma tempestade de verdade, não de tela. Cada onda muda o que dá pra
+      fazer com o acampamento e a floresta não perdoa quem não se mexe
+      primeiro.
     </p>
     <div data-reveal class="game-actions">
-      <a class="btn btn-gold" href="https://gamejolt.com/@SirDronid" target="_blank" rel="noopener">Seguir na GameJolt ↗</a>
-      <a class="btn btn-ghost" href="../../jogos/abolivion/">Jogar Abolivion agora</a>
+      <a class="btn btn-gold" href="https://gamejolt.com/@SirDronid" target="_blank" rel="noopener">Acompanhar na GameJolt ↗</a>
+      <a class="btn btn-ghost" href="../../jogos/abolivion/">Jogar Abolivion enquanto isso</a>
     </div>
     <div data-reveal class="game-info-grid">
-      <div class="info-tile"><div class="label">Motor</div><div class="value">Godot 4</div></div>
       <div class="info-tile"><div class="label">Plataforma</div><div class="value">Windows (PC)</div></div>
-      <div class="info-tile"><div class="label">Preço</div><div class="value">Gratuito (planejado)</div></div>
+      <div class="info-tile"><div class="label">Preço</div><div class="value">Gratuito</div></div>
+      <div class="info-tile"><div class="label">Gênero</div><div class="value">Sobrevivência / simulação</div></div>
       <div class="info-tile"><div class="label">Status</div><div class="value">Em desenvolvimento</div></div>
     </div>
   </div>
@@ -90,54 +95,53 @@
 <main>
   <section aria-label="Sobre Hurricane Forest">
     <div class="container">
-      <div class="section-head">
-        <h2>A tempestade <span class="accent">chegou</span></h2>
-        <p>Em Hurricane Forest, cada decisão importa: quem protege, o que se constrói, onde se abriga. A floresta não perdoa — mas também não esquece.</p>
+      <div class="section-head" data-reveal>
+        <h2>O jogo é assim, <span class="accent">até aqui</span></h2>
+        <p>Uma tempestade avança pela mata em ondas. Você mantém o acampamento em pé entre uma onda e a outra, e decide, a cada uma, o que vale a pena proteger.</p>
       </div>
 
       <div class="feature-list" data-reveal>
         <div class="feature">
           <div class="f-ico" aria-hidden="true">🏕️</div>
-          <h3>Gerencie seu acampamento</h3>
-          <p>Construa abrigos, gere recursos e mantenha sua tribo de pé enquanto o vento aperta.</p>
+          <h3>Gerenciar o acampamento</h3>
+          <p>Estrutura, comida, abrigo: o que sobra de uma onda é o que define a próxima.</p>
         </div>
         <div class="feature">
           <div class="f-ico" aria-hidden="true">🌪️</div>
-          <h3>Tempestade em escala</h3>
-          <p>A tempestade avança em ondas. Leia o clima, prepare rotas de fuga e proteja o que importa.</p>
+          <h3>Ler a tempestade</h3>
+          <p>Cada onda é diferente. Há espaço pra ler o vento, preparar rota de fuga e ainda salvar o que der tempo.</p>
         </div>
         <div class="feature">
-          <div class="f-ico" aria-hidden="true">🎨</div>
-          <h3>Arte 100% procedural</h3>
-          <p>Toda a arte do jogo é gerada por scripts no Godot — sem sprite de banco, tudo feito do zero.</p>
+          <div class="f-ico" aria-hidden="true">🌲</div>
+          <h3>Um mundo que se rearranja</h3>
+          <p>O cenário reage ao que você constrói: quando a tempestade passa, o que sobra em pé é o seu problema do próximo amanhecer.</p>
         </div>
       </div>
 
       <figure class="shot-frame" data-reveal style="margin-top:48px;">
-        <img src="../../assets/img/hf-preview-lumberjack.png" alt="Personagem lenhador de Hurricane Forest em pixel art — preview das animações" width="480" height="480" loading="lazy">
-        <figcaption>Personagem principal de Hurricane Forest — lenhador, com animações geradas proceduralmente em Godot.</figcaption>
+        <img src="../../assets/img/hf-preview-lumberjack.png" alt="Personagem principal de Hurricane Forest: um lenhador em pixel art, em várias animações" width="480" height="480" loading="lazy">
+        <figcaption>O lenhador: personagem principal, em pixel art. É ele que vai segurar o acampamento firme quando o vento apertar.</figcaption>
       </figure>
 
       <div class="coming-soon-note" data-reveal style="margin-top:48px;">
-        <strong>Hurricane Forest ainda está em desenvolvimento.</strong>
-        Sua página pública na GameJolt será aberta assim que o jogo estiver
-        pronto. Enquanto isso, você já pode acompanhar nossos
-        <a href="https://gamejolt.com/@SirDronid" target="_blank" rel="noopener">lanceamentos na GameJolt</a>
-        e jogar nosso primeiro título, <a href="../../jogos/abolivion/">Abolivion</a>.
+        <strong>Hurricane Forest ainda está em produção.</strong>
+        A página dele na GameJolt abre quando estiver pronto. Enquanto isso,
+        <a href="https://gamejolt.com/@SirDronid" target="_blank" rel="noopener">@SirDronid</a>
+        tem Abolivion, já jogável.
       </div>
 
       <div class="next-games" data-reveal>
-        <h3>Outros jogos do Orikai</h3>
+        <h3>Outros jogos da Orikai</h3>
         <div class="mini-grid">
           <a class="mini-card" href="../../jogos/abolivion/">
             <h4>Abolivion</h4>
             <p>Sobrevivência de mundo aberto. Disponível agora.</p>
-            <span>Ver página ↗</span>
+            <span>Sobre o jogo ↗</span>
           </a>
           <a class="mini-card" href="../../jogos/the-new-era-of-war/">
             <h4>The New Era of War</h4>
             <p>Estratégia e tática. Em breve.</p>
-            <span>Ver página ↗</span>
+            <span>Sobre o jogo ↗</span>
           </a>
         </div>
       </div>
@@ -153,7 +157,7 @@
           <span class="brand-mark" aria-hidden="true">O</span>
           <span>Orikai Studio</span>
         </a>
-        <p>Estúdio indie brasileiro de jogos. Mundos inspirados na Amazônia, feitos com tecnologia aberta e coração verde-dourado.</p>
+        <p>Estúdio indie brasileiro. Jogos de sobrevivência, fantasia e estratégia inspirados na Amazônia todos gratuitos.</p>
       </div>
       <div>
         <h5>Jogos</h5>
@@ -174,11 +178,12 @@
     </div>
     <div class="copyright">
       <span>© <span id="year">2026</span> Orikai Studio. Feito no Brasil.</span>
-      <span>Godot · GameJolt · GitHub Pages</span>
+      <span class="tech-line">Feito no Godot · hospedado no GitHub Pages</span>
     </div>
   </div>
 </footer>
 
 <script src="../../assets/js/main.js" defer></script>
+<script src="../../assets/js/effects.js" defer></script>
 </body>
 </html>
