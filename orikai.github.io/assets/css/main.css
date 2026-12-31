@@ -742,3 +742,13 @@ section { padding: 72px 0; }
   .copyright { flex-direction: row; }
   .copyright .tech-line { display: inline; width: auto; margin-top: 0; }
 }
+
+/* Ícone da marca (arte do Orikai) no lugar do span em gradiente */
+.brand .brand-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 9px;
+  object-fit: cover;
+  box-shadow: 0 0 18px var(--glow-gold);
+}
