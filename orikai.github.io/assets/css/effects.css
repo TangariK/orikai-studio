@@ -1,0 +1,156 @@
+/* ============================================================
+   Orikai Studio — Efeitos "fogueira de luz" (efeitos avançados)
+   Drop-in: não substitui main.css, só estende.
+   Uso: <link rel="stylesheet" href="assets/css/effects.css">
+         <script src="assets/js/effects.js" defer></script>
+   Sem framework, sem GSAP — só vanilla JS/CSS para GitHub Pages.
+   ============================================================ */
+
+/* ---------------- 1. Cursor glow (fogueira de luz) ---------------- */
+
+/* Halo grande: "fogueira" suave que segue o mouse com inércia.
+   O JS (effects.js) anima --cx/--cy com lerp em rAF.
+   Usa mix-blend-mode: screen para "somar luz" sobre o fundo escuro
+   (fica invisível sobre branco, brilhante sobre --ink). */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px; /* centro na posição do ponteiro */
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle,
+    rgba(232, 179, 75, 0.14) 0%,
+    rgba(53, 194, 110, 0.07) 38%,
+    transparent 70%
+  );
+  transform: translate3d(var(--cx, -1000px), var(--cy, -1000px), 0);
+  will-change: transform;
+}
+
+/* Ponto do ponteiro (opcional, bem sutil). O próprio cursor do
+   sistema continua aparecendo; só não é necessário esconder. */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--gold-2);
+  box-shadow: 0 0 12px 2px var(--glow-gold);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s;
+  transform: translate3d(var(--dx, -100px), var(--dy, -100px), 0);
+  will-change: transform;
+}
+body.cursor-active .cursor-dot { opacity: 1; }
+
+/* Desligar nos toques (mobile) e quando o hover não existe */
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow,
+  .cursor-dot { display: none; }
+}
+
+/* ---------------- 2. Tilt 3D nos cards ---------------- */
+
+.game-card[data-tilt],
+.mini-card[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Brilho interno que segue o mouse: o JS atualiza --mx/--my */
+.game-card[data-tilt]::after,
+.mini-card[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(232, 179, 75, 0.18),
+    rgba(53, 194, 110, 0.05) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.game-card[data-tilt]:hover::after,
+.mini-card[data-tilt]:hover::after { opacity: 1; }
+
+/* O "empurrão" do tilt é aplicado via --tilt-x/--tilt-y pelo JS;
+   manter o translateY(-4px) do hover original embaixo dele. */
+.game-card[data-tilt] {
+  transform:
+    perspective(800px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--lift, 0px));
+}
+.game-card[data-tilt]:hover { --lift: -4px; }
+
+/* ---------------- 3. Parallax por profundidade ---------------- */
+
+/* Qualquer elemento com [data-parallax-speed] recebe will-change.
+   O JS aplica translate3d(0, calc(...), 0) em rAF.
+   - speed < 1  → "fundo" (move mais devagar que a rolagem)
+   - speed = 1  → acompanha a página (sem efeito)
+   - speed > 1  → "frente" (ultrapassa, efeito de profundidade) */
+[data-parallax-speed] {
+  will-change: transform;
+}
+
+/* Exemplo pronto para a home: imagens de jogo flutuam no hero.
+   O container precisa ser position: relative. */
+.hero-visuals {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-visuals img {
+  position: absolute;
+  opacity: 0.16;
+  filter: saturate(0.9);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 72%);
+}
+
+/* ---------------- 5. Fundo reagindo à seção visível ---------------- */
+
+/* Camada de glow extra (embaixo de tudo) cujas cores vêm de vars.
+   O JS troca --fx-gold/--fx-leaf/--fx-lagoon por seção;
+   a transição de 1.2s faz o "derretimento" verde → dourado → azul. */
+:root {
+  --fx-gold:   rgba(232, 179, 75, 0.28);
+  --fx-leaf:   rgba(53, 194, 110, 0.22);
+  --fx-lagoon: rgba(58, 168, 255, 0.10);
+}
+.section-bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 500px at 80% -10%, var(--fx-gold), transparent 60%),
+    radial-gradient(800px 600px at -10% 40%, var(--fx-leaf), transparent 55%),
+    radial-gradient(700px 500px at 60% 110%, var(--fx-lagoon), transparent 60%);
+  transition: opacity 1.2s ease;
+  opacity: 0;
+}
+body.fx-bg-on .section-bg-fx { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-glow,
+  .cursor-dot { display: none; }
+  body::before { transition: none; }
+}
